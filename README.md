@@ -1,5 +1,9 @@
 # Manifest Garments
 
+[Live theme demo](https://sourabh1975.github.io/manifest-garments/) · [Catalogue](https://sourabh1975.github.io/manifest-garments/catalogue.html) · [WordPress downloads](https://github.com/Sourabh1975/manifest-garments/releases/latest)
+
+GitHub Pages पर sample catalogue और bulk quantity preview देख सकते हैं। Demo में orders और payments बंद हैं। WooCommerce checkout और order management के लिए नीचे दिए गए WordPress installation steps इस्तेमाल करें।
+
 महिलाओं के कपड़ों का wholesale catalogue, [Storefront](https://wordpress.org/themes/storefront/) की custom child theme और [WooCommerce](https://wordpress.org/plugins/woocommerce/) के लिए bulk ordering plugin.
 
 [Desktop preview](Preview.jpg) · [Mobile preview](Mobile.png) · [Size picker](Bulk-order.png)
@@ -47,6 +51,9 @@ Test store में **Appearance → Manifest samples → Publish sample catalo
 Demo में prices ₹ में हैं। Pan-India Shipping, free delivery और cash on delivery सिर्फ local test settings हैं। ZIP install करने पर आपकी payment या shipping settings नहीं बदलतीं। Live करने से पहले सही stock, wholesale rates, taxes, delivery zones, payment methods, contact details और policies configure करें। Guest checkout और account settings अपनी ज़रूरत के अनुसार चुनें। Test order और confirmation email जाँच लें। WooCommerce में site visibility भी जाँचें।
 
 ## Developer notes
+
+- GitHub Pages publishes the static files under `main` → `/docs`. The checked-in demo can be served directly with any static server. No WordPress database is distributed.
+- To refresh these files, start a local WordPress test store at `http://127.0.0.1:8787/` with the packaged samples, plain permalinks and the bulk plugin. With Node 22 or newer run `npm --prefix demo ci` and `npm --prefix demo run build`, review `docs/` and commit the updated demo. The export expects exactly 12 tagged sample designs.
 
 - Theme sources are in [manifest-garments](manifest-garments/). The separate [plugin](manifest-bulk-orders/) validates the cart minimum on the server for classic checkout and the WooCommerce Store API. Keep it active to enforce the minimum.
 - [Image prompts and paths](Photography.md) document the built-in Imagegen samples in [assets/images](manifest-garments/assets/images/). DM Sans and Newsreader are served locally with their licences under assets/fonts.

@@ -1,0 +1,23 @@
+.woocommerce-breadcrumb { color:#776864; font-size:13px; word-spacing:.15em }
+.mg-tag,.mg-card,.mg-gallery { word-spacing:normal }
+.mg-card .mg-picture img { width:100% }
+.mg-hero-photo { display:block }
+#preview-list .mg-close { font-size:26px }
+#preview-list p { margin:18px 0 24px; line-height:1.6; font-size:15px }
+#preview-list .mg-enquiry-items { max-height:42dvh; overflow:auto }
+#mgb .mgb-rows { max-height:40dvh; overflow:auto; overscroll-behavior:contain; padding-right:5px }
+#mgb .mgb-add:disabled { opacity:.55 }
+#mgb .mgb-total { margin-block:12px }
+#mgb .mgb-intro { margin-bottom:12px }
+#mg-search input { min-height:46px }
+#main .mg-related-top h2 { line-height:1.15 }
+.mg-dialog a.mg-primary { color:white }
+.mg-title { line-height:1.1 }
+@media(max-width:420px){
+ #mgb .mgb-row { gap:7px;font-size:13px }
+ #mgb .mgb-qty button { width:28px }
+ #mgb .mgb-qty input { width:34px }
+ #mgb .mgb-intro { gap:10px }
+ #mgb .mgb-intro h2 { font-size:22px }
+}
+

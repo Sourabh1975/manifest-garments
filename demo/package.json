@@ -1,0 +1,1 @@
+{"name":"manifest-theme-preview","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"esbuild":"0.28.2","linkedom":"0.18.15"}}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#771e38" viewBox="0 0 52 52" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55">
+                    <g transform="rotate(0 26 26)"><path d="M26 2C14 13 18 19 26 25C34 19 38 13 26 2Z" /><path d="M26 9Q20 17 26 23Q32 17 26 9Z" stroke-width="1" /></g>
+                    <g transform="rotate(45 26 26)"><path d="M26 2C14 13 18 19 26 25C34 19 38 13 26 2Z" /><path d="M26 9Q20 17 26 23Q32 17 26 9Z" stroke-width="1" /></g>
+                    <g transform="rotate(90 26 26)"><path d="M26 2C14 13 18 19 26 25C34 19 38 13 26 2Z" /><path d="M26 9Q20 17 26 23Q32 17 26 9Z" stroke-width="1" /></g>
+                    <g transform="rotate(135 26 26)"><path d="M26 2C14 13 18 19 26 25C34 19 38 13 26 2Z" /><path d="M26 9Q20 17 26 23Q32 17 26 9Z" stroke-width="1" /></g>
+                    <g transform="rotate(180 26 26)"><path d="M26 2C14 13 18 19 26 25C34 19 38 13 26 2Z" /><path d="M26 9Q20 17 26 23Q32 17 26 9Z" stroke-width="1" /></g>
+                    <g transform="rotate(225 26 26)"><path d="M26 2C14 13 18 19 26 25C34 19 38 13 26 2Z" /><path d="M26 9Q20 17 26 23Q32 17 26 9Z" stroke-width="1" /></g>
+                    <g transform="rotate(270 26 26)"><path d="M26 2C14 13 18 19 26 25C34 19 38 13 26 2Z" /><path d="M26 9Q20 17 26 23Q32 17 26 9Z" stroke-width="1" /></g>
+                    <g transform="rotate(315 26 26)"><path d="M26 2C14 13 18 19 26 25C34 19 38 13 26 2Z" /><path d="M26 9Q20 17 26 23Q32 17 26 9Z" stroke-width="1" /></g>
+                <circle cx="26" cy="26" r="3.2" fill="currentColor" />
+    </svg>
