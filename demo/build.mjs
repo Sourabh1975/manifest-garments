@@ -57,6 +57,16 @@ function clean(root) {
     }
     for (const el of root.querySelectorAll('button[data-url]')) el.dataset.url=imageUrl(el.dataset.url);
     for (const el of root.querySelectorAll('a[href]')) el.setAttribute('href',link(el.getAttribute('href')));
+    // Retain the theme's contact block, with a product-specific fallback free of local URLs.
+    if (root.matches('div.product_tag-manifest-demo')) {
+        const contact=root.querySelector('.mg-contact a.mg-whatsapp');
+        assert(contact && root.querySelector('.mg-contact p'), 'Missing product contact or order minimum');
+        const chat=new URL(contact.getAttribute('href'));
+        assert.equal(chat.origin,'https://wa.me');
+        assert.match(chat.pathname,/^\/[1-9]\d{6,14}$/);
+        chat.searchParams.set('text','Hello Manifest Garments, could you tell me more about the '+root.querySelector('h1').textContent.trim()+' in your sample catalogue?');
+        contact.setAttribute('href',chat.href);
+    }
     for (const el of root.querySelectorAll('[data-bulk]')) el.innerHTML='<span aria-hidden="true">+</span> Bulk preview';
     return root.outerHTML.replace(/>\s+</g,'><').replace(/[ \t\n\r]+/g,' ');
 }
@@ -126,7 +136,6 @@ for (const card of cards) {
     item.querySelector('.mg-review').remove();
     item.querySelector('.mg-order-actions button[type="submit"]').textContent='Add to sample list';
     item.querySelector('.mg-order-actions').insertAdjacentHTML('beforeend','<button type="button" class="mg-review" data-dialog="preview-list">View list</button>');
-    item.querySelector('.mg-contact').innerHTML='<p>Try a mix of sizes and colours. This demo uses sample prices and does not place orders.</p>';
     const crumb = trail('<a href="'+categoryLink+'">'+category+'</a> / '+title);
     await page(file,title,'woocommerce single-product','<main id="main" data-design="'+id+'">'+clean(item)+'</main>',crumb);
 }

@@ -138,6 +138,24 @@ if(form){
     const skus=all('.mg-codes span');
     const expand=q('.mg-codes button');
     const id=q('#main').dataset.design;
+    const contact=q('.mg-contact .mg-whatsapp');
+    const chat=contact && new URL(contact.href);
+    const intro=chat?.searchParams.get('text');
+    const quantity=q('#mg-pieces');
+    function updateEnquiry(){
+        if(!chat)return;
+        const lines=[intro];
+        for(const type of ['colour','size']){
+            const selected=choices(type);
+            if(selected.length) lines.push((type==='colour'?'Colour: ':'Size: ')+selected.join(', '));
+        }
+        if(quantity.validity.valid) lines.push('Quantity: '+quantity.value+(quantity.valueAsNumber===1?' piece':' pieces'));
+        if(location.protocol==='https:') lines.push(location.origin+location.pathname);
+        chat.searchParams.set('text',lines.join('\n'));
+        contact.href=chat.href;
+    }
+    quantity.addEventListener('input',updateEnquiry);
+    window.addEventListener('pageshow',updateEnquiry);
     const ready=read('designs.json','json').then(data=>{designs=data;updateCodes();return data[id]}).catch(()=>null);
     let current=0;
     function updateCodes(){
@@ -169,6 +187,7 @@ if(form){
         if(pick && colour) all('[data-set=colour] button').forEach(b=>setPressed(b,b.value===colour));
         const rail=thumb.parentElement;
         if(thumb.offsetLeft<rail.scrollLeft || thumb.offsetLeft+thumb.offsetWidth>rail.scrollLeft+rail.clientWidth) rail.scrollLeft=thumb.offsetLeft;
+        updateEnquiry();
         updateCodes();
     }
     const photoFor=colour=>thumbs.findIndex(b=>String(photos[colour])===b.dataset.image);
@@ -183,6 +202,7 @@ if(form){
         const selected=choices(type);
         setPressed(q('button',field),!selected.length);
         if(type==='colour')showPhoto(selected.length?photoFor(selected.includes(b.value)?b.value:selected[0]):0);
+        updateEnquiry();
         updateCodes();
     });
     q('.mg-zoom').onclick=()=>zoom.showModal();
