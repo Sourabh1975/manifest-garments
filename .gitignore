@@ -1,0 +1,12 @@
+.local/
+*.zip
+node_modules/
+.env
+.env.*
+wp-config.php
+*.sqlite*
+*.sql
+*.log
+.admin
+Start-Preview.cmd
+/demo-dist/

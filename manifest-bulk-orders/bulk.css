@@ -1,0 +1,38 @@
+body:has(#mgb[open]) { overflow: hidden }
+#mgb, .mgb-open { --brand: var(--wine, #771f39) }
+body a.mgb-open, #mgb .mgb-add, #mgb .mgb-more {
+    box-sizing: border-box; display:flex; align-items:center; justify-content:center; gap:7px; padding:12px 20px;
+    width:100%; min-height:44px; font:inherit; font-size:14px; line-height:1.2; font-weight:600;
+    border:1px solid var(--brand); color:var(--brand); background:none; text-decoration:none; border-radius:4px;
+    cursor:pointer; transition:background .2s,color .2s;
+}
+body a.mgb-open span { font:400 19px/14px sans-serif }
+body a.mgb-open:hover, #mgb .mgb-add { background:var(--brand); color:white }
+body .summary a.mgb-open { margin:16px 0; padding:15px }
+#mgb {
+    padding:32px; width:min(92vw,475px); max-height:90dvh; margin:auto; color:#302324; border:0;
+    border-radius:12px; box-shadow:0 14px 80px #2d101c30; font:inherit; background:#fffdfa;
+}
+#mgb::backdrop { background:#1d0c1280 }
+#mgb button { margin:0; line-height:1; font:inherit; cursor:pointer }
+#mgb .mgb-close { position:absolute; right:10px; top:10px; color:#382029; font:300 28px/1 sans-serif; border:0; background:none; padding:5px 10px }
+#mgb .mgb-intro { display:flex; align-items:center; gap:18px; padding-right:22px; margin-bottom:20px }
+#mgb .mgb-intro img { width:68px; height:80px; object-fit:cover; object-position:top; border-radius:5px }
+#mgb .mgb-intro span { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--brand) }
+#mgb h2, #mgb h3 { font-family:var(--display,Georgia,serif); font-size:26px; margin:6px 0 0; line-height:1.15; font-weight:500 }
+#mgb h2 a { color:inherit; text-decoration:none }
+#mgb form { margin:0 }
+#mgb p, #mgb .mgb-status { font-size:14px; line-height:1.5; margin:12px 0 16px; color:#654f53 }
+#mgb .mgb-status:empty { display:none }
+#mgb .mgb-row { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:18px; padding:10px 0; border-top:1px solid #eaded9; font-size:14px }
+#mgb .mgb-row label { font-weight:600; margin:0 }
+#mgb .mgb-qty { display:flex; border:1px solid #d9c9c4; border-radius:4px; background:white; align-items:center }
+#mgb .mgb-qty button, #mgb .mgb-qty input { font:inherit; font-weight:500; color:#302324; background:transparent; border:none; padding:0; width:45px; height:34px; text-align:center; appearance:textfield; box-shadow:none; margin:0 }
+#mgb input::-webkit-inner-spin-button, #mgb input::-webkit-outer-spin-button { appearance:none; margin:0 }
+#mgb .mgb-qty button { width:34px; font-size:18px }
+#mgb .mgb-total { border-top:1px solid #eaded9; display:flex; justify-content:space-between; padding:16px 0; font-size:17px }
+#mgb .mgb-add { min-height:48px; font-size:16px }
+#mgb .mgb-add:disabled { opacity:.5; cursor:not-allowed }
+#mgb .mgb-more { border:0; margin-top:6px }
+#mgb .mgb-status { color:#911737 }
+@media (max-width:500px) { #mgb { padding:24px 18px } #mgb .mgb-row { gap:10px } }
