@@ -11,11 +11,37 @@ function mg_icon( $key, $size = 22 ) {
         'close'  => '<path d="M5 5l14 14M5 19 19 5"/>',
         'menu'   => '<path d="M2 5h20M2 12h20M2 19h14"/>',
         'plus'   => '<path d="M4 12h16M12 4v16"/>',
+        'box' => '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/>',
+        'layers' => '<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+        'tag' => '<path d="M2.5 3h9L22 13.5 13.5 22 2.5 11z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+        'headset' => '<path d="M3 15v-4a9 9 0 0 1 18 0v5c0 3-2 5-6 5h-3M3 11h4v7H5c-1 0-2-1-2-2zm18 0h-4v7h2c1 0 2-1 2-2z"/>',
+        'list' => '<path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1" stroke-width="2"/>',
+        'grid' => '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+        'factory' => '<path d="M3 21V4h4l1 8 6-4v5l7-4v12zM7 17h1m4 0h1m4 0h1"/>',
+        'next' => '<path d="m9 5 7 7-7 7"/>',
         'truck'  => '<path d="M2 6h12v11H8m-4 0H2M14 9h4l4 5v3h-2m-4 0h-2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>',
     );
     if ( isset( $paths[ $key ] ) ) {
         printf( '<svg aria-hidden="true" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">%2$s</svg>', absint( $size ), $paths[ $key ] );
     }
+}
+
+function mg_factory_photos() {
+    return array(
+        'mg_banner'  => array( 'stitching-floor', 'Stitching floor', 'Garment makers sewing red fabric at Manifest', 1600, 901 ),
+        'mg_cutting' => array( 'fabric-cutting', 'Fabric cutting', 'Cutting team arranging patterns on red fabric', 1600, 900 ),
+        'mg_sewing'  => array( 'production-line', 'Production line', 'Rows of sewing stations at Manifest Garments', 1600, 901 ),
+        'mg_packing' => array( 'finishing-room', 'Finishing & packing', 'Worktables, fabric rolls and shelves of packed garments', 1199, 1312 ),
+    );
+}
+
+function mg_view_switch() {
+    ?>
+    <div class="mg-views" role="group" aria-label="Catalogue layout" hidden>
+        <button type="button" data-mg-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><?php mg_icon( 'grid', 17 ); ?></button>
+        <button type="button" data-mg-view="list" aria-pressed="false" aria-label="Quick order list" title="Quick order list"><?php mg_icon( 'list', 18 ); ?> Quick order</button>
+    </div>
+    <?php
 }
 
 function mg_mark() {
@@ -56,7 +82,7 @@ function mg_header() {
     ?>
     <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
     <div class="mg-announcement">
-        <span>Wholesale Only</span>
+        <span><?php mg_icon( 'factory', 16 ); ?> Wholesale Only</span>
         <?php if ( $minimum > 1 ) : ?><i></i><span>Minimum Order: <?php echo (int) $minimum; ?> Pieces</span><?php endif; ?>
         <?php if ( $extra ) : ?><i></i><span><?php echo esc_html( $extra ); ?></span><?php endif; ?>
     </div>
@@ -67,9 +93,10 @@ function mg_header() {
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" <?php if ( is_front_page() ) echo 'aria-current="page"'; ?>>Home</a>
             <?php if ( $wc ) : ?>
                 <div class="mg-dropdown">
-                    <button type="button" aria-expanded="false" aria-controls="mg-shop-list">Shop <?php mg_icon( 'chev', 15 ); ?></button>
+                    <button type="button" aria-expanded="false" aria-controls="mg-shop-list">Catalogue <?php mg_icon( 'chev', 15 ); ?></button>
                     <div id="mg-shop-list">
-                        <a href="<?php echo esc_url( mg_shop() ); ?>">Shop All</a>
+                        <a href="<?php echo esc_url( mg_shop() ); ?>">All designs</a>
+                        <a href="<?php echo esc_url( mg_shop() . '#quick-order' ); ?>">Quick order</a>
                         <?php mg_category_links(); ?>
                     </div>
                 </div>
@@ -95,14 +122,14 @@ function mg_footer() {
         <div><?php mg_brand(); ?><p>Women’s fashion for boutiques and retailers.</p></div>
         <?php if ( class_exists( 'WooCommerce' ) ) : ?>
             <div><h3>Catalogue</h3>
-                <a href="<?php echo esc_url( mg_shop() ); ?>">Shop All</a>
+                <a href="<?php echo esc_url( mg_shop() ); ?>">All designs</a>
                 <a href="<?php echo esc_url( mg_shop( 'date' ) ); ?>">New Arrivals</a>
                 <a href="<?php echo esc_url( mg_shop( 'popularity' ) ); ?>">Best Sellers</a>
             </div>
             <div><h3>Retailers</h3>
                 <button type="button" data-dialog="mg-guide">How to Order</button>
                 <a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">My Account</a>
-                <a href="<?php echo esc_url( wc_get_cart_url() ); ?>">Shopping Bag</a>
+                <a href="<?php echo esc_url( wc_get_cart_url() ); ?>">Review bulk order</a>
             </div>
         <?php endif;
         if ( has_nav_menu( 'mg_footer' ) ) {
@@ -139,7 +166,8 @@ function mg_dialogs() {
         <nav class="mg-links" aria-label="Mobile">
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
             <?php if ( class_exists( 'WooCommerce' ) ) : ?>
-            <a href="<?php echo esc_url( mg_shop() ); ?>">Shop All</a>
+            <a href="<?php echo esc_url( mg_shop() ); ?>">All designs</a>
+            <a href="<?php echo esc_url( mg_shop() . '#quick-order' ); ?>">Quick order</a>
             <a href="<?php echo esc_url( mg_shop( 'date' ) ); ?>">New Arrivals</a>
             <a href="<?php echo esc_url( mg_shop( 'popularity' ) ); ?>">Best Sellers</a>
             <?php mg_category_links(); ?>
@@ -154,7 +182,7 @@ function mg_dialogs() {
     mg_dialog_start( 'mg-search', 'Search Catalogue' );
     ?>
         <form method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-            <input name="s" type="search" aria-label="Search products" placeholder="Search for kurtis, dresses…" required autofocus>
+            <input name="s" type="search" aria-label="Search products" placeholder="Product name or exact SKU" required autofocus>
             <input name="post_type" type="hidden" value="product">
             <button type="submit" class="mg-primary" aria-label="Search"><?php mg_icon( 'search' ); ?></button>
         </form>

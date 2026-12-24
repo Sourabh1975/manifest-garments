@@ -47,15 +47,33 @@ add_filter( 'woocommerce_page_title', function ( $title ) {
         if ( 'popularity' === $_GET['orderby'] ) return 'Best Sellers';
         if ( 'date' === $_GET['orderby'] ) return 'New Arrivals';
     }
+    if ( is_shop() && ! is_search() && 'Shop' === $title ) return 'Wholesale catalogue';
     return $title;
 } );
 add_action( 'woocommerce_before_shop_loop', function () {
     ?>
-    <div class="mg-filters">
-        <a href="<?php echo esc_url( mg_shop() ); ?>" <?php if ( is_shop() && ! is_search() ) echo 'aria-current="page"'; ?>>All Designs</a>
-        <?php mg_category_links(); ?>
+    <div class="mg-catalogue-tools">
+        <div class="mg-filters">
+            <a href="<?php echo esc_url( mg_shop() ); ?>" <?php if ( is_shop() && ! is_search() ) echo 'aria-current="page"'; ?>>All Designs</a>
+            <?php mg_category_links(); ?>
+        </div>
+        <?php mg_view_switch(); ?>
     </div>
     <?php
+}, 5 );
+
+// Match retailer reorders by the parent or variation SKU before the normal text search.
+add_action( 'template_redirect', function () {
+    if ( ! is_search() || 'product' !== get_query_var( 'post_type' ) || ! function_exists( 'wc_get_product_id_by_sku' ) ) return;
+    $sku = trim( get_search_query( false ) );
+    if ( '' === $sku ) return;
+    $id = wc_get_product_id_by_sku( $sku );
+    if ( ! $id ) return;
+    $match = wc_get_product( $id );
+    if ( ! $match || 'publish' !== $match->get_status() ) return;
+    $style = $match->is_type( 'variation' ) ? wc_get_product( $match->get_parent_id() ) : $match;
+    if ( ! $style || 'publish' !== $style->get_status() || ! $style->is_visible() || post_password_required( $style->get_id() ) ) return;
+    if ( wp_safe_redirect( $style->get_permalink() ) ) exit;
 }, 5 );
 
 add_action( 'after_setup_theme', function () {

@@ -99,7 +99,7 @@ function mg_swatches( $attrs, $card = false ) {
         if ( ! $values ) continue;
         $colour = 'colour' === $type;
         $count = count( $values );
-        $limit = $card ? ( $colour ? 5 : 4 ) : $count;
+        $limit = $card ? 5 : $count;
         $heading = $colour ? sprintf( '%d colourway%s', $count, 1 === $count ? '' : 's' ) : 'Size run';
         if ( ! $card ) echo '<h2 class="mg-spec-label">' . esc_html( $heading ) . '</h2>';
         ?>
@@ -135,16 +135,21 @@ function mg_product_card( $item ) {
         <div class="mg-card-top">
             <a class="mg-picture" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $item->get_name() ); ?>"><?php mg_style_photo( $item, $attrs ); ?></a>
             <?php mg_save_button( $item ); ?>
-            <?php if ( ! $item->is_in_stock() ) : ?>
-                <span class="mg-unavailable">Out of stock</span>
-            <?php elseif ( function_exists( 'mgb_button' ) && $item->is_type( array( 'variable', 'simple' ) ) && $item->is_purchasable() && ! post_password_required( $item->get_id() ) ) : ?>
-                <?php mgb_button( $item ); ?>
-            <?php endif; ?>
         </div>
-        <h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $item->get_name() ); ?></a></h3>
-        <?php if ( $subtitle ) : ?><div class="mg-material"><?php echo esc_html( implode( ' · ', $subtitle ) ); ?></div><?php endif; ?>
+        <div class="mg-design">
+            <?php if ( $item->get_sku() ) : ?><div class="mg-style-code">SKU <?php echo esc_html( $item->get_sku() ); ?></div><?php endif; ?>
+            <h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $item->get_name() ); ?></a></h3>
+            <?php if ( $subtitle ) : ?><div class="mg-material"><?php echo esc_html( implode( ' · ', $subtitle ) ); ?></div><?php endif; ?>
+        </div>
         <div class="mg-price"><?php mg_rate( $item ); ?></div>
-        <?php mg_swatches( $attrs, true ); ?>
+        <div class="mg-options"><?php mg_swatches( $attrs, true ); ?></div>
+        <?php if ( ! $item->is_in_stock() ) : ?>
+            <span class="mg-unavailable">Out of stock</span>
+        <?php elseif ( function_exists( 'mgb_button' ) && $item->is_type( array( 'variable', 'simple' ) ) && $item->is_purchasable() && ! post_password_required( $item->get_id() ) ) : ?>
+            <?php mgb_button( $item ); ?>
+        <?php else : ?>
+            <a class="mg-outline" href="<?php echo esc_url( $url ); ?>">View details</a>
+        <?php endif; ?>
     </article>
     <?php
 }
@@ -241,7 +246,7 @@ function mg_product_info() {
     ?>
     <div class="mg-facts">
         <h1 class="product_title entry-title"><?php echo esc_html( $product->get_name() ); ?></h1>
-        <div class="mg-subhead">Women’s wear, wholesale by Manifest Garments</div>
+        <div class="mg-subhead">Wholesale<?php if ( $product->get_sku() ) : ?> · SKU <?php echo esc_html( $product->get_sku() ); ?><?php endif; ?></div>
         <div class="mg-price" aria-live="polite"><?php mg_rate( $product, true ); ?></div>
         <div class="mg-fabric">
             <?php echo esc_html( implode( ', ', $attrs['fabric'] ) ); ?>

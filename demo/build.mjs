@@ -25,6 +25,7 @@ await write('.nojekyll','');
 for (const folder of ['fonts','images']) {
     await cp(theme+'assets/'+folder,output+'assets/'+folder,{recursive:true});
 }
+await cp(theme+'assets/weave.svg',output+'weave.svg');
 const images = new Set(await readdir(output+'assets/images'));
 function imageUrl(src) {
     const name = new URL(src,base).pathname.split('/').pop().replace(/^mg-sample-/,'').replace(/-\d+x\d+\.webp$/,'.webp');
@@ -44,7 +45,7 @@ function link(url) {
     }
     if (params.has('product_cat')) return 'catalogue.html?category='+params.get('product_cat');
     if (params.has('orderby')) return 'catalogue.html?sort='+params.get('orderby');
-    if (params.has('post_type')) return 'catalogue.html';
+    if (params.has('post_type')) return 'catalogue.html'+u.hash;
     assert.equal(url,base);
     return './';
 }
@@ -87,9 +88,9 @@ const mark = one('#masthead .mg-brand svg').outerHTML.replace('<svg ','<svg xmln
 await write('icon.svg',mark);
 const footer = ['#colophon','#mg-guide','#mg-menu','#mg-search','#mg-favorites','#mgb'].map(s=>clean(one(s))).join('')+
     '<dialog class="mg-dialog" id="preview-list" aria-label="Sample list"><button class="mg-icon mg-close" data-close aria-label="Close">×</button><h2>Sample list</h2><div class="mg-enquiry-items"></div><p role="status"></p><button class="mg-primary" data-close>Keep browsing</button></dialog>';
-const css = await Promise.all(['reset.css','../manifest-bulk-orders/bulk.css',theme+'style.css',theme+'assets/products.css','preview.css'].map(read));
+const css = await Promise.all(['reset.css','../manifest-bulk-orders/bulk.css',theme+'style.css',theme+'assets/products.css',theme+'assets/trade.css','preview.css'].map(read));
 await write('site.css',(await transform(css.join('\n'),{loader:'css',minify:true})).code);
-const client=await read('preview.js');
+const client=(await read(theme+'assets/trade.js'))+'\n'+(await read('preview.js'));
 await write('site.js',(await transform(client,{minify:true,target:'es2020'})).code);
 
 const catalogue = {};
@@ -128,7 +129,7 @@ for (const card of cards) {
     card.dataset.category = new URL(href).searchParams.get('product_cat') || new URL(categoryLink,base).searchParams.get('category');
     card.dataset.rank = rank.indexOf(id);
     card.dataset.price = String(price);
-    card.dataset.keywords = [title,category,...colours,...sizes].join(' ');
+    card.dataset.keywords = [title,category,...colours,...sizes,form.dataset.sku,...options.map(option=>option.sku)].join(' ');
     form.removeAttribute('data-number');
     form.removeAttribute('data-url');
     form.removeAttribute('data-variants');
@@ -140,9 +141,9 @@ for (const card of cards) {
     await page(file,title,'woocommerce single-product','<main id="main" data-design="'+id+'">'+clean(item)+'</main>',crumb);
 }
 const grid = [...cards].map(clean).join('');
-const filters = clean(shop.querySelector('#main .mg-filters'));
+const filters = clean(shop.querySelector('#main .mg-catalogue-tools'));
 await page('catalogue.html','Catalogue','woocommerce archive',
-    '<main id="main"><div class="woocommerce-products-header"><h1>All Designs</h1></div>'+filters+
+    '<main id="main"><div class="woocommerce-products-header"><h1>Wholesale catalogue</h1></div>'+filters+
     '<div class="storefront-sorting"><span role="status" id="results"></span><select aria-label="Sort designs" id="sort"><option value="date">New arrivals</option><option value="popularity">Best sellers</option><option value="price">Price low to high</option><option value="price-desc">Price high to low</option></select></div><ul class="products">'+grid+'</ul></main>',trail('Catalogue'));
 await page('index.html','Wholesale Women’s Wear','home',clean(one('#main')));
 await write('designs.json',JSON.stringify(catalogue));

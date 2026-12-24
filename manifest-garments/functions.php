@@ -6,6 +6,14 @@ defined( 'ABSPATH' ) || exit;
 
 const MG_WHATSAPP_DEFAULT = '918447078081';
 
+const MG_TRADE_COPY = array(
+    'eyebrow'  => 'Direct from the manufacturer',
+    'title'    => 'Women’s wear',
+    'accent'   => 'for retailers',
+    'subtitle' => 'Stock your boutique with wholesale styles. Choose your own mix of designs, colours and sizes.',
+    'button'   => 'Browse catalogue',
+);
+
 function mg_whatsapp_number() {
     return get_theme_mod( 'mg_whatsapp', MG_WHATSAPP_DEFAULT );
 }
@@ -42,6 +50,8 @@ add_action( 'wp_enqueue_scripts', function () {
     wp_dequeue_style( 'storefront-fonts' );
     wp_dequeue_script( 'storefront-navigation' );
     wp_dequeue_script( 'storefront-homepage' );
+    wp_enqueue_style( 'mg-trade', get_stylesheet_directory_uri() . '/assets/trade.css', array( 'storefront-child-style' ), wp_get_theme()->get( 'Version' ) );
+    wp_enqueue_script( 'mg-trade', get_stylesheet_directory_uri() . '/assets/trade.js', array(), wp_get_theme()->get( 'Version' ), true );
     wp_enqueue_script( 'manifest', get_stylesheet_directory_uri() . '/assets/shop.js', array(), wp_get_theme()->get( 'Version' ), true );
     if ( class_exists( 'WC_AJAX' ) ) {
         wp_enqueue_style( 'mg-products', get_stylesheet_directory_uri() . '/assets/products.css', array( 'storefront-child-style' ), wp_get_theme()->get( 'Version' ) );
@@ -60,11 +70,11 @@ add_action( 'customize_register', function ( $customizer ) {
     $customizer->add_section( $section, array( 'title' => 'Manifest Garments', 'priority' => 25 ) );
     $fields = array(
         'notice'   => array( 'Extra announcement (optional)', '' ),
-        'eyebrow'  => array( 'Small heading', 'Direct from the manufacturer' ),
-        'title'    => array( 'Headline', 'Wholesale' ),
-        'accent'   => array( 'Headline in italics', 'Women’s Wear' ),
-        'subtitle' => array( 'Description', 'Mix designs and sizes in a single bulk order.' ),
-        'button'   => array( 'Shop button', 'Explore Catalogue' ),
+        'eyebrow'  => array( 'Small heading', MG_TRADE_COPY['eyebrow'] ),
+        'title'    => array( 'Headline', MG_TRADE_COPY['title'] ),
+        'accent'   => array( 'Headline in italics', MG_TRADE_COPY['accent'] ),
+        'subtitle' => array( 'Description', MG_TRADE_COPY['subtitle'] ),
+        'button'   => array( 'Catalogue button', MG_TRADE_COPY['button'] ),
     );
     foreach ( $fields as $key => $field ) {
         $customizer->add_setting( 'mg_' . $key, array( 'default' => $field[1], 'sanitize_callback' => 'sanitize_text_field' ) );
@@ -81,11 +91,13 @@ add_action( 'customize_register', function ( $customizer ) {
         'section' => $section, 'label' => 'WhatsApp for header and product enquiries',
         'description' => 'Include the country code. Leave empty to let the retailer choose a WhatsApp contact.',
     ) );
-    $customizer->add_setting( 'mg_banner', array( 'sanitize_callback' => 'absint' ) );
-    $customizer->add_control( new WP_Customize_Media_Control( $customizer, 'mg_banner', array(
-        'label' => 'Campaign image', 'mime_type' => 'image', 'section' => $section,
-        'description' => 'Choose a wide photo (2.7:1) with models on the right and empty space on the left.',
-    ) ) );
+    foreach ( mg_factory_photos() as $setting => $photo ) {
+        $customizer->add_setting( $setting, array( 'sanitize_callback' => 'absint' ) );
+        $customizer->add_control( new WP_Customize_Media_Control( $customizer, $setting, array(
+            'label' => 'Banner · ' . $photo[1], 'mime_type' => 'image', 'section' => $section,
+            'description' => 'Choose a landscape photo. Remove it to use the included factory photo.',
+        ) ) );
+    }
 } );
 
 add_action( 'admin_notices', function () {

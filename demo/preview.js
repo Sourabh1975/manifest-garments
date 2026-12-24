@@ -106,7 +106,7 @@ if(q('ul.products')){
     const slug=params.get('category');
     const sort=q('#sort');
     const filter=all('#main .mg-filters a').find(a=>new URL(a.href).searchParams.get('category')===slug);
-    const title=term?'Search results for “'+term+'”':slug?filter?.textContent||'All Designs':params.get('sort')==='popularity'?'Best Sellers':params.get('sort')==='date'?'New Arrivals':'All Designs';
+    const title=term?'Search results for “'+term+'”':slug?filter?.textContent||'All Designs':params.get('sort')==='popularity'?'Best Sellers':params.get('sort')==='date'?'New Arrivals':'Wholesale catalogue';
     q('h1',main).textContent=title;
     document.title=title+' · Manifest Garments';
     all('#main .mg-filters a').forEach(a=>a.removeAttribute('aria-current'));

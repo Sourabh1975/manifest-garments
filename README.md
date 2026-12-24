@@ -10,10 +10,20 @@ GitHub Pages पर sample catalogue और bulk quantity preview देख स�
 
 [Product cards](Product-cards.jpg) · [Product details](Product-page.jpg) · [Mobile product page](Product-mobile.jpg)
 
+## पहले से installed theme को 1.2.0 पर update करना
+
+[Quick order preview](Quick-order.jpg) · [Mobile list](Quick-order-mobile.png)
+
+1. मौजूदा site का backup लें। **Appearance → Themes → Add New Theme → Upload Theme** में [manifest-garments.zip](https://github.com/Sourabh1975/manifest-garments/releases/latest/download/manifest-garments.zip) upload करें। **Install Now → Replace current with uploaded** चुनें। Storefront और पहले से active Manifest Bulk Orders plugin को रखें।
+2. Homepage पर चार factory banners के लिए arrows या swipe इस्तेमाल करें। **Appearance → Customize → Manifest Garments** से हर photo बदल सकते हैं। अगर पहले अपनी campaign image चुनी थी तो पहली slide पर वही रहेगी। उसे हटाने से included stitching photo वापस आएगी।
+3. **Quick order** से list में SKU, sizes, colours और per-piece rates दिखते हैं। हर design के **Bulk order** में quantity भरें। Grid button से photo cards दिखेंगे। Layout उसी browser tab में याद रहता है।
+4. Search में पूरा product या variation SKU डालने पर WooCommerce में उस design का page खुलता है। Demo में मिलते हुए designs दिखते हैं।
+5. पुराने banners दिखें तो site cache साफ करके एक नए browser में homepage और catalogue दोबारा जाँचें।
+
 ## Product cards और details
 
 - **Products → Edit → Product data → General** में **Catalogue photo title** भरने से main photo पर Manifest का नाम, छोटा design title, fabric और WooCommerce price दिखेंगे। 2–3 शब्दों का title रखें। अपनी तैयार catalogue artwork दिखाने के लिए field खाली रखें। 3:4 portrait photo बेहतर है।
-- **Attributes** में Colour या Color, Size और Fabric या Material जोड़ें। इनको product page पर visible रखें। Colour और Size की हर उपलब्ध variation पर price, SKU, stock और matching image लगाएँ। बाकी photos को Product gallery में रखें। Grid में पहले 5 colour dots और 4 sizes दिखेंगे। पूरी list product page पर मिलेगी। अगर आपका रंग अलग है तो developer `mg_swatch_colour` filter से उसका hex code दे सकता है।
+- **Attributes** में Colour या Color, Size और Fabric या Material जोड़ें। इनको product page पर visible रखें। Colour और Size की हर उपलब्ध variation पर price, SKU, stock और matching image लगाएँ। बाकी photos को Product gallery में रखें। Grid में पहले 5 colour dots और 5 sizes दिखेंगे। पूरी list product page पर मिलेगी। अगर आपका रंग अलग है तो developer `mg_swatch_colour` filter से उसका hex code दे सकता है।
 - **Appearance → Customize → Manifest Garments → WhatsApp for header and product enquiries** में country code सहित अपना business number बदल सकते हैं। Header का **WhatsApp Us** और product enquiries एक ही नंबर पर जाते हैं। खाली छोड़ने पर WhatsApp recipient retailer चुनेगा। **Add to enquiry** से designs एक local list में जुड़ेंगे। Retailer list review करके copy कर सकता है या WhatsApp में भेज सकता है। Enquiry अपने आप send नहीं होती और WooCommerce में order नहीं बनाती।
 - **Bulk order** से असली cart में quantities जुड़ती हैं। एक सटीक combination चुनने पर उसी की quantity भरी मिलेगी। कई options चुनने पर हर row की quantity अलग दर्ज करें। **Show all** से उसी design के अन्य विकल्प भी मिलेंगे।
 - Prices WooCommerce से आती हैं। GST अलग से लगने पर ही अपनी tax configuration और price display suffix में सही label रखें।
@@ -41,7 +51,7 @@ GitHub Pages पर sample catalogue और bulk quantity preview देख स�
 - **Products → Add New** में अलग sizes के लिए Variable product चुनें। Attributes में Size जोड़ें, जैसे S, M, L, XL, XXL। “Used for variations” चुनें। Variations generate करके हर size की wholesale price और stock भरें। Colour भी हो तो हर size और colour की अलग variation बनाएँ। “Any size” जैसे wildcard विकल्प product page से चुने जाते हैं।
 - Saree जैसे single-size design के लिए Simple product रखें। एक piece की wholesale price डालें। Product photos के लिए 4:5 portrait अच्छा रहेगा।
 - **WooCommerce → Settings → Products → General → Manifest Bulk Orders** में minimum pieces तय करें। Default 6 है। 1 रखने से single-piece orders मिलेंगे। यह minimum पूरे cart पर लागू है। उदाहरण के लिए एक design की 2 S और 1 M के साथ दूसरे design की 3 L कुल 6 हैं।
-- **Appearance → Customize → Manifest Garments** से hero photo, heading, description, button और announcement बदलें। Banner में बाईं तरफ text के लिए खाली जगह और दाईं तरफ models रखें। Logo **Site Identity** से बदल सकते हैं। **Appearance → Menus** में Manifest footer links location से अपनी contact और policy pages जोड़ें।
+- **Appearance → Customize → Manifest Garments** से hero photo, heading, description, button और announcement बदलें। Factory banners के लिए 16:9 landscape photos चुनें। Heading और buttons अलग panel में हैं। Logo **Site Identity** से बदल सकते हैं। **Appearance → Menus** में Manifest footer links location से अपनी contact और policy pages जोड़ें।
 - WooCommerce के New Arrivals में latest date और Best Sellers में popularity sorting लगती है। Wishlist केवल उसी browser में save होती है। Prices public हैं। Retailer verification या अलग-अलग ग्राहकों की अलग rates शामिल नहीं हैं।
 
 ## Sample designs और live होने से पहले

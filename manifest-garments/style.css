@@ -3,7 +3,7 @@ Theme Name: Manifest Garments
 Description: A wholesale womenswear storefront for boutiques and retailers. Pairs with Manifest Bulk Orders.
 Author: Manifest Garments
 Template: storefront
-Version: 1.1.1
+Version: 1.2.0
 Requires at least: 6.5
 Requires PHP: 8.0
 License: GPL-3.0-or-later
@@ -75,36 +75,17 @@ body .mg-icon { display:inline-flex; align-items:center; justify-content:center;
 .mg-saved.has-items::after { content:""; position:absolute; right:-1px; top:-1px; background:var(--wine); height:7px; width:7px; border-radius:100%; }
 #masthead .mg-mobile { display:none; }
 
-/* Campaign */
-.mg-hero { display:flex; align-items:center; position:relative; isolation:isolate; overflow:hidden; background:#f5dac8; min-height:clamp(434px,36.9vw,800px); }
-.mg-hero-photo { position:absolute; width:100%; height:100%; inset:0; object-fit:cover; object-position:60% 0; z-index:-2; }
-.mg-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#fff3e861, #ffefe748 34%, transparent 56%); }
-.mg-hero-copy { width:44%; margin-left:9%; padding:3vw 0; }
-.mg-eyebrow { display:flex; gap:14px; align-items:center; font-size:clamp(11px,.88vw,17px); font-weight:650; text-transform:uppercase; color:var(--wine); letter-spacing:.16em; margin-bottom:clamp(20px,1.65vw,34px); }
-.mg-eyebrow::before { content:""; height:1px; width:clamp(32px,3vw,60px); background:currentColor; }
-.mg-hero h1 { margin:0; font:420 clamp(60px,6.2vw,130px)/.99 var(--display); color:#3a1a20; letter-spacing:-.047em; }
-.mg-hero h1 em { font-weight:405; display:block; color:var(--wine); letter-spacing:-.04em; word-spacing:.035em; }
-.mg-hero p { font-size:clamp(15px,1.22vw,24px); color:#483330; max-width:24em; line-height:1.5; margin:clamp(13px,1.1vw,25px) 0 clamp(22px,2vw,42px); }
-.mg-hero p:empty,.mg-eyebrow:empty,.mg-content:empty { display:none; }
+/* Actions */
 body .mg-primary,body a.mg-primary,.mg-dialog .mg-primary { background:var(--wine); color:white; border:0; border-radius:4px; padding:0 clamp(23px,2vw,37px); min-height:clamp(48px,3.7vw,68px); font:550 clamp(14px,1.1vw,21px)/1.4 var(--sans); display:inline-flex; align-items:center; justify-content:center; gap:21px; text-decoration:none; transition:background .2s; }
 body .mg-primary:hover,body a.mg-primary:hover { color:white; background:#541329; }
 .mg-primary svg,.mg-more svg { transition:transform .25s; }
 .mg-primary:hover svg,.mg-more:hover svg { transform:translateX(4px); }
 
 /* Category and product grids */
-.mg-categories,.mg-new { padding-top:clamp(41px,3.4vw,64px); text-align:center; }
-body .mg-title { font:450 clamp(34px,2.85vw,53px)/1.16 var(--display); color:var(--plum); letter-spacing:-.035em; display:flex; align-items:center; justify-content:center; gap:20px; margin:0 0 clamp(22px,1.9vw,36px); }
-.mg-title i { display:inline-block; height:1px; width:65px; background:linear-gradient(to left,#b2785c, #d6a78344); position:relative; margin-top:-5px; }
-.mg-title i::after,.mg-title i::before { content:""; position:absolute; right:0; top:50%; width:7px; height:7px; background:#b57957; transform:translateY(-50%) rotate(45deg); }
-.mg-title i::before { right:11px; width:4px; height:4px; box-shadow:0 0 0 2px var(--paper); }
-.mg-title i:last-child { transform:rotate(180deg); }
 .mg-category-list { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:clamp(13px,1.5vw,28px); }
-.mg-cat div,.mg-picture { display:block; width:100%; aspect-ratio:4/5; overflow:hidden; border-radius:7px; background:#f9eee5; }
 .mg-cat img,body .mg-card .mg-picture img { margin:0; width:100%; height:100%; object-fit:cover; object-position:50% 0; transition:transform .55s; }
 .mg-cat:hover img,.mg-picture:hover img { transform:scale(1.04); }
-.mg-cat h3 { font-size:clamp(20px,1.65vw,31px); margin:17px 0 0; }
-.mg-cat:hover h3 { color:var(--wine); }
-.mg-new { padding-bottom:78px; }
+.mg-new { padding-bottom:68px; text-align:center; }
 .mg-list,body ul.products:has(.mg-item) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:40px clamp(15px,2vw,36px); margin:0; }
 body ul.products:has(.mg-item)::before,body ul.products:has(.mg-item)::after { display:none; }
 #page #main ul.products li.product.mg-item { padding:0; margin:0; width:100%; float:none; clear:none; }
@@ -170,9 +151,7 @@ body .woocommerce-message a,body .woocommerce-info a { color:var(--wine); }
 body .entry-content :is(.wc-block-cart,.wc-block-checkout) { font-size:16px; }
 body .entry-content .wc-block-components-button__text { color:inherit; }
 body.woocommerce-account .woocommerce-MyAccount-navigation { font-size:15px; }
-@media(min-width:1800px){
-    .mg-hero-copy { margin-left:calc(50% - 720px); }
-}
+
 @media(max-width:1120px){
     :root { --gutter:4% }
     .mg-bar { gap:16px; }
@@ -182,28 +161,16 @@ body.woocommerce-account .woocommerce-MyAccount-navigation { font-size:15px; }
     .mg-brand svg { width:40px; }
     .mg-tools { gap:12px; }
     #masthead .mg-header-whatsapp { padding:0 13px; gap:6px; font-size:13px; }
-    .mg-hero-copy { margin-left:7%; width:45%; }
-    .mg-hero-photo { object-position:55% 0; }
 }
 @media(max-width:960px){
     #masthead .mg-mobile { display:flex; margin-right:5px; }
     .mg-navigation { display:none; }
     .mg-bar { height:72px; }
     .mg-tools { margin-left:auto; gap:22px; }
-    .mg-hero { min-height:390px; }
-    .mg-hero-photo { object-position:54% top; }
-    .mg-hero-copy { margin-left:6%; width:46%; }
-    .mg-hero h1 { font-size:6.55vw; }
-    .mg-hero p { max-width:90%; }
-    .mg-eyebrow { font-size:10px; gap:9px; letter-spacing:.12em; }
     .mg-category-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 16px; }
     .mg-list,body ul.products:has(.mg-item) { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media(max-width:760px){
-    .mg-hero { min-height:340px; }
-    .mg-hero-copy { margin-left:5%; }
-    .mg-eyebrow { font-size:9px; }
-    .mg-hero p { font-size:14px; max-width:84%; }
     .mg-list,body ul.products:has(.mg-item) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 14px; }
     #mg-favorites .mg-card { width:48.5%; }
     .mg-foot,.mg-foot:has(.menu) { grid-template-columns:1fr 1fr; }
@@ -224,21 +191,8 @@ body.woocommerce-account .woocommerce-MyAccount-navigation { font-size:15px; }
     .mg-icon svg { width:21px; height:21px; }
     .mg-announcement { height:29px; font-size:clamp(9px,2.5vw,12px); letter-spacing:0; gap:8px; }
     .mg-announcement i { width:3px; height:3px; }
-    .mg-hero { flex-direction:column; min-height:0; background:#f8ddcb; }
-    .mg-hero-photo { position:relative; height:72vw; object-fit:cover; object-position:98% 0; }
-    .mg-hero::before { top:52vw; bottom:auto; height:20.2vw; background:linear-gradient(0deg,#f8ddcb 2%,transparent 100%); }
-    .mg-hero-copy { padding:0 12px 30px; margin:-2vw 0 0; text-align:center; width:100%; }
-    .mg-eyebrow { justify-content:center; font-size:10px; margin-bottom:13px; letter-spacing:.14em; }
-    .mg-eyebrow::after { content:""; width:32px; height:1px; background:currentColor; }
-    .mg-hero h1 { font-size:clamp(43px,12vw,61px); }
-    .mg-hero p { margin:10px auto 19px; max-width:295px; font-size:14px; }
     .mg-primary,body a.mg-primary { min-height:44px; gap:18px; }
-    .mg-title i { width:34px; }
-    body .mg-title { font-size:29px; gap:13px; margin-bottom:19px; }
-    .mg-categories,.mg-new { padding-top:33px; }
     .mg-category-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 10px; }
-    .mg-cat h3 { font-size:17px; margin-top:10px; }
-    .mg-cat div,.mg-picture { border-radius:5px; }
     .mg-new { padding-bottom:45px; }
     body .mg-card h3 { font-size:14px; margin-top:12px; }
     .mg-price { font-size:14px; margin-bottom:10px; }
@@ -267,13 +221,10 @@ body.woocommerce-account .woocommerce-MyAccount-navigation { font-size:15px; }
     #masthead .mg-header-whatsapp svg { display:none; }
 }
 @media(max-width:365px) {
-    body .mg-title { font-size:25px; gap:9px; }
-    .mg-title i { width:25px; }
     .mg-tools { gap:6px; }
     #masthead .mg-header-whatsapp { font-size:11px; padding:0 9px; }
     .mg-bar .mg-brand svg { width:26px; }
     .mg-announcement { gap:6px; }
-    .mg-cat h3 { font-size:15px; }
 }
 @media(prefers-reduced-motion:reduce) {
     .mg-cat img,body .mg-card .mg-picture img,.mg-primary svg,.mg-more svg { transition:none; }

@@ -18,13 +18,6 @@ body .mg-card .mg-price small { font-size:12px; font-weight:400; color:var(--tin
 .mg-card .mg-tag { font-size:11px; }
 .mg-overflow { color:#6c615f; font-size:11px; }
 body .mg-card .mg-save, body .mg-gallery .mg-save { color:var(--wine); background:#fffdf9ed; position:absolute; left:11px; top:11px; right:auto; width:34px; height:34px; border-radius:50%; z-index:1; }
-body .mg-card a.mgb-open, .mg-card .mg-unavailable { position:absolute; left:50%; bottom:15px; transform:translateX(-50%); padding:9px 18px; min-height:37px; width:max-content; max-width:94%; font-size:13px; background:var(--paper); color:var(--ink); border:none; border-radius:30px; box-shadow:0 3px 16px #3d222315; z-index:1; }
-body .mg-card a.mgb-open:hover { background:var(--wine); color:white; }
-@media (hover:hover) {
-    body .mg-card .mg-save:not([aria-pressed=true]), body .mg-card a.mgb-open { opacity:0; transition:opacity .16s; }
-    body .mg-card:is(:hover,:focus-within) .mg-save:not([aria-pressed=true]),body .mg-card:is(:hover,:focus-within) a.mgb-open { opacity:1; }
-}
-
 /* A live wholesale catalogue illustration for the seeded designs. */
 .mg-look { display:block; width:100%; height:100%; position:relative; container-type:inline-size; isolation:isolate; overflow:hidden; background:#f6e6d8; }
 .mg-look-model { display:block; position:absolute; inset:0 26% 0 0; overflow:hidden; z-index:-2; }
@@ -148,10 +141,73 @@ body.single-product #main .woocommerce-tabs { margin-top:40px; }
     .mg-card .mg-colours { gap:4px; }
     body .mg-card h3 { font-size:11px; margin-top:10px; }
     body .mg-card .mg-price small { font-size:11px; }
-    body .mg-card a.mgb-open { padding:6px 11px; min-height:30px; bottom:8px; font-size:11px; gap:3px; }
-}
-@media(hover:none) {
-    body .mg-card a.mgb-open { top:auto; bottom:8px; left:auto; right:8px; transform:none; font-size:0; padding:0; width:29px; height:29px; min-height:0; display:grid; place-items:center; gap:0; }
-    body .mg-card a.mgb-open span { font-size:19px; }
 }
 
+/* Visible wholesale actions and an optional compact line sheet. */
+body .mg-card { display:flex; flex-direction:column; min-width:0; height:100%; }
+.mg-card .mg-card-top { flex:none; }
+body .mg-card .mg-picture { border-radius:6px; }
+.mg-design { margin-top:15px; min-width:0; overflow-wrap:anywhere; }
+.mg-style-code { color:#776d68; font:500 11px/1.4 var(--sans); letter-spacing:.055em; }
+body .mg-card .mg-design h3 { font:650 clamp(15px,1.1vw,20px)/1.35 var(--sans); margin:4px 0; letter-spacing:-.015em; text-transform:none; }
+body .mg-card .mg-price { font-weight:650; font-size:clamp(17px,1.25vw,22px); margin:8px 0 12px; }
+body .mg-card .mg-price small { font-size:13px; }
+body .mg-card .mg-options { margin-bottom:16px; }
+body .mg-card a.mgb-open, body .mg-card .mg-unavailable, body .mg-card a.mg-outline {
+    display:flex; align-items:center; justify-content:center; gap:6px; border:1px solid #c9aeb5;
+    color:var(--wine); background:#fff; border-radius:5px; width:100%; padding:10px 8px; font:630 14px/1.3 var(--sans);
+    min-height:42px; text-align:center; margin-top:auto;
+}
+body .mg-card .mg-unavailable { color:#675c58; border-color:var(--line); background:#f8f6f4; }
+body .mg-card a:is(.mgb-open,.mg-outline):hover { background:var(--wine); color:white; border-color:var(--wine); }
+body #main.mg-rows :is(.mg-new .mg-list,ul.products:has(.mg-item)) {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:0; border-top:1px solid var(--line);
+}
+.mg-rows :is(.mg-new .mg-list,li.mg-item) .mg-card {
+    display:grid; grid-template-columns:100px minmax(0,1.3fr) minmax(0,1fr) minmax(100px,.6fr) minmax(124px,.65fr);
+    grid-template-areas:"photo name options price action"; align-items:center; gap:clamp(16px,2vw,38px);
+    padding:16px 0; border-bottom:1px solid var(--line);
+}
+.mg-rows .mg-card-top { grid-area:photo; }
+.mg-rows .mg-design { grid-area:name; margin:0; }
+.mg-rows .mg-card .mg-options { grid-area:options; margin:0; }
+body .mg-rows .mg-card .mg-price { grid-area:price; margin:0; }
+body .mg-rows .mg-card :is(a.mgb-open,a.mg-outline,.mg-unavailable) { grid-area:action; margin:0; }
+body .mg-rows .mg-card .mg-save { width:26px; height:26px; top:4px; left:4px; }
+.mg-rows .mg-save svg { width:15px; }
+.mg-rows .mg-card .mg-look-note,.mg-rows .mg-card .mg-look::after { display:none; }
+.mg-rows .mg-card .mg-look-model { right:0; }
+.mg-rows .mg-card .mg-look-model img { transform:none; }
+.mg-rows .mg-card .mg-look { background:#f6f1ed; }
+.mg-rows .mg-card .mg-sizes { gap:3px; }
+.mg-rows .mg-card .mg-tag { min-width:21px; padding-inline:5px; }
+.mg-rows .mg-card .mg-picture { aspect-ratio:1/1.12; }
+.mg-rows .mg-card .mg-material { line-height:1.5; }
+body .summary .mg-order-actions a.mgb-open { order:-1; font-weight:620; color:white; background:var(--wine); border-color:var(--wine); border-radius:5px; }
+body .summary .mg-order-actions a.mgb-open:hover { background:#551127; }
+body .summary .mg-order-actions button[type=submit] { background:white; color:var(--wine); border-color:var(--wine); border-radius:5px; }
+body .summary .mg-order-actions button[type=submit]:hover { background:#fbecf0; color:#57112a; }
+@media(max-width:960px) {
+    .mg-rows :is(.mg-new .mg-list,li.mg-item) .mg-card { grid-template-columns:86px minmax(0,1.25fr) minmax(130px,1fr) 126px; grid-template-areas:"photo name options action" "photo price options action"; gap:7px 16px; }
+}
+@media(max-width:760px) {
+    .mg-design { margin-top:11px; }
+    .mg-style-code { font-size:10px; }
+    body .mg-card .mg-design h3 { font-size:14px; }
+    body .mg-card .mg-price { font-size:16px; margin:6px 0 9px; }
+    body .mg-card .mg-price small { font-size:11px; }
+    body .mg-card a.mgb-open, body .mg-card .mg-unavailable, body .mg-card a.mg-outline { min-height:40px; padding:8px 4px; font-size:13px; }
+}
+@media(max-width:640px) {
+    .mg-rows :is(.mg-new .mg-list,li.mg-item) .mg-card {
+        grid-template-columns:clamp(84px,24vw,110px) minmax(0,1fr);
+        grid-template-areas:"photo name" "photo price" "photo options" "photo action"; gap:7px 14px;
+    }
+    .mg-rows .mg-card-top { align-self:start; }
+    .mg-rows .mg-card .mg-picture { aspect-ratio:3/4; }
+    .mg-rows .mg-card .mg-sizes { margin-top:6px; }
+    body .mg-rows .mg-card .mg-design h3 { margin:2px 0; }
+    body .mg-rows .mg-card a.mgb-open { margin-top:3px; }
+    body .mg-card .mg-options { margin-bottom:12px; }
+    body .mg-rows .mg-card .mg-options { margin-bottom:0; }
+}

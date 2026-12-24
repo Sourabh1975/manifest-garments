@@ -1,5 +1,7 @@
 # Manifest Garments photography
 
+The four factory banners were provided by Manifest Garments. The WebP files in the theme are stitching-floor.webp, fabric-cutting.webp, production-line.webp and finishing-room.webp. The former hero.webp is retained for compatibility.
+
 Created with the built-in Imagegen tool. Source photos are AI-generated samples. The contact sheets are split into separate tiles and encoded as WebP for the theme.
 
 ## [Campaign](manifest-garments/assets/images/hero.webp)
