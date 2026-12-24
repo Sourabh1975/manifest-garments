@@ -15,6 +15,30 @@ const write = (file, value) => {
     assert(!/127\.0\.0\.1|localhost|wp-content|wp-admin|nonce=|wc-ajax|wp-json|\.local\/|password|[A-Z]:\\Users/i.test(value), 'Private or local reference in ' + file);
     return writeFile(output + file,value);
 };
+const offerings = (await read('offerings.html')).trim().replace(/>\s+</g,'><');
+function updateBanner(main) {
+    const hero = main.querySelector('.mg-hero');
+    main.querySelector('.mg-terms')?.remove();
+    hero.querySelector('.mg-hero-copy p').textContent = 'Wholesale catalogue orders start at 6 pieces. Mix designs, colours and sizes.';
+    // Keep the same information in view while the factory photos change.
+    hero.querySelector('.mg-offerings')?.remove();
+    hero.insertAdjacentHTML('beforeend', offerings);
+}
+async function buildStyles() {
+    const css = await Promise.all(['reset.css','../manifest-bulk-orders/bulk.css',theme+'style.css',theme+'assets/products.css',theme+'assets/trade.css','preview.css'].map(read));
+    await write('site.css',(await transform(css.join('\n'),{loader:'css',minify:true})).code);
+}
+// Reuse the exported catalogue for quick demo edits without running WordPress.
+if (process.argv.includes('--home')) {
+    const html = await read(output+'index.html');
+    const main = parseHTML(html).document.querySelector('#main');
+    const original = main.outerHTML;
+    assert(html.includes(original), 'Cannot locate the exported homepage content');
+    updateBanner(main);
+    await buildStyles();
+    await write('index.html',html.replace(original,()=>main.outerHTML));
+    process.exit(0);
+}
 async function load(query) {
     const res = await fetch(base + query, {redirect:'error'});
     assert(res.ok, query);
@@ -88,8 +112,7 @@ const mark = one('#masthead .mg-brand svg').outerHTML.replace('<svg ','<svg xmln
 await write('icon.svg',mark);
 const footer = ['#colophon','#mg-guide','#mg-menu','#mg-search','#mg-favorites','#mgb'].map(s=>clean(one(s))).join('')+
     '<dialog class="mg-dialog" id="preview-list" aria-label="Sample list"><button class="mg-icon mg-close" data-close aria-label="Close">×</button><h2>Sample list</h2><div class="mg-enquiry-items"></div><p role="status"></p><button class="mg-primary" data-close>Keep browsing</button></dialog>';
-const css = await Promise.all(['reset.css','../manifest-bulk-orders/bulk.css',theme+'style.css',theme+'assets/products.css',theme+'assets/trade.css','preview.css'].map(read));
-await write('site.css',(await transform(css.join('\n'),{loader:'css',minify:true})).code);
+await buildStyles();
 const client=(await read(theme+'assets/trade.js'))+'\n'+(await read('preview.js'));
 await write('site.js',(await transform(client,{minify:true,target:'es2020'})).code);
 
@@ -145,6 +168,7 @@ const filters = clean(shop.querySelector('#main .mg-catalogue-tools'));
 await page('catalogue.html','Catalogue','woocommerce archive',
     '<main id="main"><div class="woocommerce-products-header"><h1>Wholesale catalogue</h1></div>'+filters+
     '<div class="storefront-sorting"><span role="status" id="results"></span><select aria-label="Sort designs" id="sort"><option value="date">New arrivals</option><option value="popularity">Best sellers</option><option value="price">Price low to high</option><option value="price-desc">Price high to low</option></select></div><ul class="products">'+grid+'</ul></main>',trail('Catalogue'));
+updateBanner(one('#main'));
 await page('index.html','Wholesale Women’s Wear','home',clean(one('#main')));
 await write('designs.json',JSON.stringify(catalogue));
 console.log('Built home, catalogue and',Object.keys(catalogue).length,'sample product pages.');

@@ -2,6 +2,48 @@
 .mg-tag,.mg-card,.mg-gallery { word-spacing:normal }
 .mg-card .mg-picture img { width:100% }
 .mg-hero-photo { display:block }
+.mg-offerings {
+    grid-column:1 / -1; order:2; padding:clamp(18px,1.6vw,34px) 0 clamp(22px,2vw,38px);
+    background:#fffaf6; color:#561324; border-bottom:1px solid #eddfd7;
+    text-align:center; text-transform:uppercase;
+}
+.mg-offerings h2 {
+    display:flex; align-items:center; margin:0 auto clamp(14px,1.3vw,24px); width:90%;
+    font:580 clamp(16px,1.35vw,24px)/1.1 var(--display); letter-spacing:.12em; color:inherit;
+}
+.mg-offerings h2::before,.mg-offerings h2::after {
+    content:""; height:1px; background:currentColor; flex:1;
+}
+.mg-offerings h2 span {
+    color:white; background:#60142a; padding:.45em 1.25em .28em 1.37em; border-radius:9px;
+}
+.mg-offerings ul { list-style:none; display:grid; grid-template-columns:repeat(3,1fr) }
+.mg-offerings li {
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:12px;
+    font:570 clamp(14px,1.46vw,26px)/1.22 var(--display);
+}
+.mg-offerings li+li::before {
+    content:""; position:absolute; inset:12% auto 4% 0; width:1px; background:#955969;
+}
+.mg-offerings svg {
+    flex:none; width:clamp(50px,4.3vw,78px); padding: .48em; background:#f7e7df; border-radius:50%;
+    fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round;
+}
+@media(max-width:740px){
+    .mg-offerings li { font-size:clamp(12px,1.96vw,14px); gap:9px }
+    .mg-offerings svg { width:44px; padding:7px }
+}
+@media(max-width:600px){
+    .mg-offerings { padding:16px 0 10px }
+    .mg-offerings h2 { width:100%; margin-bottom:5px; font-size:14px }
+    .mg-offerings ul { grid-template-columns:1fr; max-width:360px; margin:auto }
+    .mg-offerings li {
+        flex-direction:row; text-align:left; gap:16px; padding:8px 4%;
+        font-size:clamp(13px,3.6vw,15px);
+    }
+    .mg-offerings li+li::before { inset:0; width:100%; height:1px; background:#e8d2cb }
+    .mg-offerings svg { width:40px }
+}
 #preview-list .mg-close { font-size:26px }
 #preview-list p { margin:18px 0 24px; line-height:1.6; font-size:15px }
 #preview-list .mg-enquiry-items { max-height:42dvh; overflow:auto }
